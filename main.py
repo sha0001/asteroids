@@ -21,6 +21,7 @@ def main():
     # initializing game clock
     Clock = pygame.time.Clock()
     dt = 0
+    score = 0
     
     #creating groups
     updatable = pygame.sprite.Group()
@@ -59,13 +60,14 @@ def main():
         for rock in asteroids: 
             if rock.collides_with(player):
                 log_event("player_hit")
-                print("Game over!") 
+                print(f"Game over! You shot {score} asteroids!") 
                 sys.exit()
             for bullet in shots: 
                 if rock.collides_with(bullet): 
                     log_event("asteroid_shot")
                     rock.split()
                     bullet.kill()
+                    score += 1
         
 
         for drawing in drawable: 
